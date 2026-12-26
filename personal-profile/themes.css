@@ -1,0 +1,123 @@
+/* Three looks for the profile, each by day and by night. Values come from the new-muslim site (css/tokens.css, css/themes.css).
+   <html data-style="soft|drops|smoke" data-theme="light|dark">. themes.js sets both; without it the page is soft, by day.
+   data-th-pv gives one of the small circles the colours of the look it stands for.
+   Colours have the names of the new-muslim site; classes start with th- so that they do not meet the page's own. */
+
+/* 1 Soft raised: everything is the colour of the page, and only the shadow raises or sinks it. */
+:root,[data-th-pv=soft]{
+  --bg:#E6E5E1;--ink:#25262A;--muted:#595A60;--primary:#E8613A;--on:#1D1008;--accent-ink:#9C3511;
+  --line:#CFCDC6;--track:#D2D0C9;--gold-line:#B9552F;--hi:#FFFFFF;--lo:#C3C1BA;
+  --scene:none;--glass:var(--bg);--btn:var(--bg);--well:var(--bg);--nav:var(--bg);
+  --cta:var(--bg);--cta-ink:var(--accent-ink);
+  --r:24px;--r-s:18px;
+  --up:-7px -7px 16px var(--hi),8px 8px 18px var(--lo);--up-s:-4px -4px 9px var(--hi),4px 4px 10px var(--lo);
+  --in:inset -3px -3px 7px var(--hi),inset 4px 4px 8px var(--lo);--in-s:inset -2px -2px 4px var(--hi),inset 2px 2px 5px var(--lo);
+  --round:var(--up-s);--on-s:var(--in)}
+[data-theme=dark],[data-theme=dark] [data-th-pv=soft]{
+  --bg:#1E1F23;--ink:#F1F1EF;--muted:#ACADB2;--primary:#F0693F;--on:#1D1E22;--accent-ink:#FF9A75;
+  --line:#34363C;--track:#33353B;--gold-line:#F0906C;--hi:#2C2E34;--lo:#0E0F11}
+
+/* 2 Glass drops: round, swelling shapes with light gathered at the edges. */
+[data-style=drops],[data-theme] [data-th-pv=drops]{
+  --bg:#EBE7F3;--ink:#262138;--muted:#4E4766;--primary:#5A4A94;--on:#FFFFFF;--accent-ink:#514186;--gold-line:#7C6CB4;
+  --glass:#FFFFFF80;--btn:#FFFFFF99;--well:#554E6E1F;--nav:#FFFFFFA8;--rim:#FFFFFFC7;--top:#FFFFFF;--shade:#3A2F6221;--line:#554E6E33;--track:#554E6E38;
+  --g1:#FFFFFF7A;--g2:#FFFFFF9E;--r:34px;--r-s:26px;
+  --scene:radial-gradient(70% 46% at 12% 12%,#CFDCF5,transparent),radial-gradient(70% 46% at 96% 42%,#D9CBEF,transparent),radial-gradient(80% 44% at 10% 92%,#F5D9E1,transparent)}
+[data-theme=dark][data-style=drops],[data-theme=dark] [data-th-pv=drops]{
+  --bg:#16131F;--ink:#F5F2FC;--muted:#D3CCE4;--primary:#CABDF6;--on:#1D1636;--accent-ink:#D2C7F8;--gold-line:#AB9BDE;
+  --glass:#3E365680;--btn:#FFFFFF1F;--well:#0C091433;--nav:#352D4CDB;--rim:#FFFFFF2B;--top:#FFFFFF61;--shade:#00000059;--line:#FFFFFF24;--track:#FFFFFF2E;
+  --g1:#FFFFFF14;--g2:#FFFFFF24;
+  --scene:radial-gradient(70% 46% at 12% 12%,#283A5F,transparent),radial-gradient(70% 46% at 96% 42%,#43336B,transparent),radial-gradient(80% 44% at 10% 92%,#523347,transparent)}
+
+/* 3 Smoked glass: warm grey with a dim light, quiet and flat. */
+[data-style=smoke],[data-theme] [data-th-pv=smoke]{
+  --bg:#E9E4DC;--ink:#29231C;--muted:#544B40;--primary:#6F4C22;--on:#FFFFFF;--accent-ink:#66451E;--gold-line:#97703F;
+  --glass:#FFFCF785;--btn:#FFFCF7A3;--well:#5A514621;--nav:#FFFCF7AB;--rim:#FFFFFFB3;--top:#FFFFFF;--shade:#5239181F;--line:#5A514636;--track:#5A51463B;
+  --r:26px;--r-s:20px;
+  --scene:radial-gradient(80% 44% at 84% 14%,#E6CFAE,transparent),radial-gradient(80% 50% at 0 72%,#C9D2D6,transparent)}
+[data-theme=dark][data-style=smoke],[data-theme=dark] [data-th-pv=smoke]{
+  --bg:#17181A;--ink:#F6F4F1;--muted:#DEDAD4;--primary:#ECD0A8;--on:#2A1D0C;--accent-ink:#F5E2C6;--gold-line:#C3A67C;
+  --glass:#46464A80;--btn:#FFFFFF0F;--well:#0B0B0C38;--nav:#3A3A3EDB;--rim:#FFFFFF26;--top:#FFFFFF52;--shade:#00000061;--line:#FFFFFF21;--track:#FFFFFF2B;
+  --scene:radial-gradient(80% 44% at 84% 14%,#66513A,transparent),radial-gradient(80% 50% at 0 72%,#33414A,transparent)}
+
+/* What the two glass looks share. */
+[data-style=drops],[data-style=smoke],[data-theme] :is([data-th-pv=drops],[data-th-pv=smoke]){
+  --edge:inset 0 0 0 1px var(--rim),inset 0 1px 1px var(--top);--cta:var(--primary);--cta-ink:var(--on);
+  --up:var(--edge),0 8px 26px var(--shade);--up-s:var(--edge),0 3px 10px var(--shade);
+  --in:inset 0 1px 3px var(--shade);--in-s:inset 0 1px 2px var(--shade);
+  --round:var(--up-s);--on-s:inset 0 0 0 2px var(--primary),0 3px 10px var(--shade)}
+[data-style=drops],[data-theme] [data-th-pv=drops]{
+  --round:var(--edge),inset 0 -9px 16px var(--g1),inset 0 7px 14px var(--g2),0 5px 14px var(--shade)}
+
+/* The page. */
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--scene);pointer-events:none}
+
+/* Parts. Shape, colour and shadow only: the page keeps its own layout. */
+.th-card{background:var(--glass);border:0;border-radius:var(--r);box-shadow:var(--up)}
+.th-well{background:var(--well);border:0;border-radius:var(--r-s);box-shadow:var(--in)}
+.th-btn,.th-cta,.th-chip,.th-icon{border:0;font:inherit;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.th-btn,.th-cta{min-height:48px;padding:8px 22px;border-radius:24px}
+.th-btn{background:var(--btn);box-shadow:var(--up-s)}
+.th-cta{background:var(--cta);color:var(--cta-ink);box-shadow:var(--up-s);font-weight:600}
+.th-icon{width:48px;height:48px;flex:none;border-radius:50%;background:var(--btn);color:var(--accent-ink);box-shadow:var(--round)}
+.th-chip{min-height:34px;padding:4px 14px;border-radius:17px;background:var(--btn);box-shadow:var(--up-s)}
+:is(button,a):is(.th-btn,.th-cta,.th-chip,.th-icon){cursor:pointer}
+:is(button,a):is(.th-btn,.th-cta,.th-chip,.th-icon):active{box-shadow:var(--in)}
+:is(.th-btn,.th-chip,.th-icon):is([aria-pressed=true],[aria-current],[aria-selected=true]){box-shadow:var(--on-s);color:var(--accent-ink);font-weight:600}
+.th-input{width:100%;min-height:50px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r-s);background:var(--well);color:inherit;font:inherit;font-size:max(16px,1em);padding:8px 16px;box-shadow:var(--in)}
+.th-input::placeholder{color:var(--muted);opacity:1}
+/* A bar that stays while the page scrolls under it. */
+.th-nav{background:var(--nav);border:0;border-radius:30px;box-shadow:var(--up)}
+:is([data-style=drops],[data-style=smoke]) .th-nav{-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.th-meter{display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden}.th-meter>*{display:block;height:100%;border-radius:4px;background:var(--primary)}
+.th-muted{color:var(--muted)}.th-accent{color:var(--accent-ink)}.th-line{border-color:var(--line)}
+:is(.th-btn,.th-cta,.th-chip,.th-icon,.th-input,.th-seg button,.th-look,.th-mode):focus-visible{outline:3px solid var(--gold-line);outline-offset:2px}
+
+/* Language: two or more choices in one sunken track. */
+.th-seg{display:inline-flex;align-items:center;height:44px;padding:0 4px;border-radius:22px;background:var(--well);box-shadow:var(--in-s)}
+.th-seg :is(button,a){min-width:38px;height:44px;border:0;padding:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;display:grid;place-items:center;text-decoration:none;border-radius:22px;position:relative;isolation:isolate}
+.th-seg :is([aria-pressed=true],[aria-current]){color:var(--accent-ink);font-weight:700}
+.th-seg :is([aria-pressed=true],[aria-current])::before{content:'';position:absolute;z-index:-1;inset:5px 0;border-radius:17px;background:var(--btn);box-shadow:var(--up-s)}
+
+/* The circles and the sun or moon. The button is 44px high for the finger, the circle in it is 28px. */
+.th-switch{display:inline-flex;align-items:center;flex:none}
+.th-look,.th-mode{width:38px;height:44px;border:0;padding:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;border-radius:19px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.th-look i{position:relative;display:block;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--scene,none) var(--bg);transition:transform .2s}
+.th-look:active i{transform:scale(.9)}
+.th-look [data-th-pv]{box-shadow:0 0 0 1px var(--rim,var(--line)),0 2px 6px #0003}
+.th-look i::before,.th-look i::after{content:'';position:absolute;border-radius:50%}
+/* soft: a raised key with the orange light on it */
+.th-look [data-th-pv=soft]::before{inset:4px;background:var(--bg);box-shadow:-2px -2px 3px var(--hi),2px 2px 4px var(--lo)}
+.th-look [data-th-pv=soft]::after{inset:10px;background:var(--primary)}
+/* drops: one large drop and a small one beside it */
+.th-look [data-th-pv=drops]{background:linear-gradient(135deg,#A9C1F2,#B79AE6 55%,#EFAFC4)}
+.th-look [data-th-pv=drops]::before{width:17px;height:17px;top:3px;left:3px;background:#FFFFFF66;box-shadow:inset 0 -3px 5px #FFFFFF99,inset 0 2px 3px #FFF,0 2px 4px #3A2F6255}
+.th-look [data-th-pv=drops]::after{width:8px;height:8px;bottom:4px;right:4px;background:#FFFFFF80;box-shadow:inset 0 1px 2px #FFF,0 1px 2px #3A2F6255}
+[data-theme=dark] .th-look [data-th-pv=drops]{background:linear-gradient(135deg,#3F5F9E,#5D4599 55%,#8A4F6E)}
+[data-theme=dark] .th-look [data-th-pv=drops]::before{background:#FFFFFF33;box-shadow:inset 0 -3px 5px #FFFFFF40,inset 0 2px 3px #FFFFFFB3,0 2px 4px #0006}
+[data-theme=dark] .th-look [data-th-pv=drops]::after{background:#FFFFFF40;box-shadow:inset 0 1px 2px #FFFFFFB3}
+/* smoke: warm light behind a dark pane */
+.th-look [data-th-pv=smoke]{background:radial-gradient(circle at 74% 22%,#F0CD97,transparent 62%),linear-gradient(200deg,#B99F7D,#83898C)}
+.th-look [data-th-pv=smoke]::before{inset:13px -2px -2px;border-radius:0;background:#4A464099;box-shadow:inset 0 1px 0 #FFFFFFB3}
+.th-look [data-th-pv=smoke]::after{width:10px;height:3px;border-radius:2px;bottom:6px;left:9px;background:#F7E6CB}
+[data-theme=dark] .th-look [data-th-pv=smoke]{background:radial-gradient(circle at 74% 22%,#C79B62,transparent 60%),linear-gradient(200deg,#5C4C39,#33414A)}
+[data-theme=dark] .th-look [data-th-pv=smoke]::before{background:#1C1C1FB3;box-shadow:inset 0 1px 0 #FFFFFF66}
+/* The one in use. */
+.th-look[aria-pressed=true] i{outline:2px solid var(--now);outline-offset:2px}
+.th-switch{--now:var(--accent-ink)}
+.th-mode svg{grid-area:1/1;width:22px;height:22px;fill:none;stroke:var(--accent-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s,opacity .25s}
+.th-mode .th-moon{fill:var(--accent-ink)}
+[data-theme=dark] .th-mode .th-sun,:root:not([data-theme=dark]) .th-mode .th-moon{opacity:0;transform:rotate(-70deg) scale(.5)}
+
+@media(prefers-reduced-motion:reduce){.th-look i,.th-mode svg{transition:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  [data-style=drops],[data-style=smoke]{--glass:#FFFFFF!important;--btn:#FFFFFF!important;--nav:#FFFFFF!important}
+  [data-theme=dark]:is([data-style=drops],[data-style=smoke]){--glass:#2A2A30!important;--btn:#3A3A41!important;--nav:#2A2A30!important}
+  .th-nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* On paper: plain black on white, whichever look is on. */
+@media print{
+  :root,:root[data-style]{--bg:#fff!important;--ink:#000!important;--muted:#333!important;--accent-ink:#000!important;--glass:none!important;--btn:none!important;--well:none!important;--nav:none!important;--cta:none!important;--cta-ink:#000!important}
+  body::before,.th-switch{display:none!important}
+  :is(.th-card,.th-well,.th-btn,.th-cta,.th-chip,.th-icon,.th-nav){box-shadow:none!important;border:1px solid #bbb!important}}
